@@ -32,6 +32,17 @@ from indico.util.locators import locator_property
 from indico.util.string import MarkdownText, format_repr, text_to_repr
 
 
+_PROPOSAL_ABBREVIATIONS = {
+    AbstractAction.accept: 'a',
+    AbstractAction.reject: 'r',
+    AbstractAction.change_tracks: 'c',
+    AbstractAction.mark_as_duplicate: 'd',
+    AbstractAction.merge: 'm',
+}
+# Check that they haven't added anything new to AbstractAction.
+assert set(_PROPOSAL_ABBREVIATIONS) == set(AbstractAction)
+
+
 class AbstractState(RichIntEnum):
     __titles__ = [None, pgettext('Abstract', 'Submitted'), pgettext('Abstract', 'Withdrawn'),
                   pgettext('Abstract', 'Accepted'), pgettext('Abstract', 'Rejected'), pgettext('Abstract', 'Merged'),
@@ -449,6 +460,13 @@ class Abstract(ProposalMixin, ProposalRevisionMixin, DescriptionMixin, CustomFie
                 return AbstractReviewingState.positive
         else:
             return AbstractReviewingState.mixed
+
+    @property
+    def reviewer_proposals(self) -> str:
+        counts = Counter(r.proposed_action for r in self.reviews)
+        return ', '.join(f'{abbr}: {counts[action]}'
+                         for action, abbr in _PROPOSAL_ABBREVIATIONS.items()
+                         if counts[action])
 
     @property
     def score(self):
