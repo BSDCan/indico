@@ -52,6 +52,7 @@ class AbstractListGeneratorBase(ListGeneratorBase):
             'review_count': {'title': _('Number of reviews')},
             'reviewer_proposals': {'title': _('Reviewer proposals')},
             'score': {'title': _('Score')},
+            'score_raw': {'title': _('Raw scores')},
             'score_std': {'title': _('Score standard deviation')},
             'submitted_dt': {'title': _('Submission date')},
             'modified_dt': {'title': _('Modification date')},

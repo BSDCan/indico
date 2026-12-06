@@ -241,6 +241,10 @@
                                         <td class="i-table">
                                             {{- abstract.score | round(1) if abstract.score is not none else '-' }}
                                         </td>
+                                    {% elif item.id == 'score_raw' %}
+                                        <td class="i-table">
+                                            {{- abstract.score_raw or '-' }}
+                                        </td>
                                     {% elif item.id == 'score_std' %}
                                         <td class="i-table">
                                             {{- abstract.score_std | round(1) if abstract.score_std is not none else '-' }}

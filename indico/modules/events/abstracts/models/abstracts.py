@@ -483,6 +483,14 @@ class Abstract(ProposalMixin, ProposalRevisionMixin, DescriptionMixin, CustomFie
         return statistics.pstdev(scores)
 
     @property
+    def score_raw(self) -> str:
+        def fmt(review):
+            ordered = sorted(review.scores.items(),
+                             key=lambda kv: kv[0].position)
+            return ', '.join(str(v) for _, v in ordered)
+        return ' || '.join(fmt(r) for r in self.reviews if r.scores)
+
+    @property
     def track_question_scores(self):
         sums = defaultdict(Counter)
         lens = defaultdict(Counter)
