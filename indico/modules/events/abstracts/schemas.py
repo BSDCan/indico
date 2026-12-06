@@ -96,6 +96,7 @@ class AbstractSchema(mm.SQLAlchemyAutoSchema):
     custom_fields = Nested(ContributionFieldValueSchema, attribute='field_values', many=True)
     files = Nested(AbstractFileSchema, many=True)
     reviewer_proposals = String()
+    reviewer_comments = String()
     score = Float()
     score_raw = String()
     score_std = Float()
@@ -114,6 +115,7 @@ class AbstractSchema(mm.SQLAlchemyAutoSchema):
                   'accepted_track', 'submitted_for_tracks', 'reviewed_for_tracks',
                   'duplicate_of', 'merged_into',
                   'persons', 'custom_fields', 'files', 'reviewer_proposals',
+                  'reviewer_comments',
                   'score', 'score_raw', 'score_std', 'comments', 'reviews')
 
 

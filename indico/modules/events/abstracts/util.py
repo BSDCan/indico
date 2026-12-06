@@ -90,6 +90,7 @@ def generate_spreadsheet_from_abstracts(abstracts, static_item_ids, dynamic_item
                                    lambda x: x.submitted_contrib_type.name if x.submitted_contrib_type else None),
         'review_count': ('Number of reviews', lambda x: len(x.reviews)),
         'reviewer_proposals': ('Reviewer proposals', lambda x: x.reviewer_proposals),
+        'reviewer_comments': ('Reviewer comments', lambda x: x.reviewer_comments),
         'score': ('Score', lambda x: round(x.score, 1) if x.score is not None else None),
         'score_raw': ('Raw scores', lambda x: x.score_raw),
         'score_std': ('Score standard deviation',

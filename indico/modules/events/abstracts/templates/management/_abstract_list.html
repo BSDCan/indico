@@ -237,6 +237,10 @@
                                         <td class="i-table">
                                             {{- abstract.reviewer_proposals or '-' }}
                                         </td>
+                                    {% elif item.id == 'reviewer_comments' %}
+                                        <td class="i-table">
+                                            {{- abstract.reviewer_comments or '-' }}
+                                        </td>
                                     {% elif item.id == 'score' %}
                                         <td class="i-table">
                                             {{- abstract.score | round(1) if abstract.score is not none else '-' }}

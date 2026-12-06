@@ -51,6 +51,7 @@ class AbstractListGeneratorBase(ListGeneratorBase):
             'submitted_contrib_type': {'title': _('Submitted type'), 'filter_choices': type_empty | type_choices},
             'review_count': {'title': _('Number of reviews')},
             'reviewer_proposals': {'title': _('Reviewer proposals')},
+            'reviewer_comments': {'title': _('Reviewer comments')},
             'score': {'title': _('Score')},
             'score_raw': {'title': _('Raw scores')},
             'score_std': {'title': _('Score standard deviation')},
