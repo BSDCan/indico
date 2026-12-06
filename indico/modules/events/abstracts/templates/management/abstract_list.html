@@ -16,6 +16,9 @@
 
 {% block subtitle %}
     {% trans %}List of abstracts{% endtrans %}
+    <br>
+    {% trans %}Overall stats (ignoring filters):{% endtrans %}
+    {{ abstract_state_stats }}
 {% endblock %}
 
 {% block content %}

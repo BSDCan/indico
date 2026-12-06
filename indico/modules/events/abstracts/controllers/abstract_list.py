@@ -5,7 +5,7 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from operator import attrgetter
 
 from flask import flash, jsonify, request, session
@@ -107,8 +107,26 @@ class RHAbstractList(DisplayAbstractListMixin, RHAbstractListBase):
     template = 'management/abstract_list.html'
     view_class = WPManageAbstracts
 
+    def _count_states(self):
+        # This excludes soft-deleted abstracts.
+        counts = Counter(a.state.name for a in self.event.abstracts)
+
+        # The internal state for "no judgement yet" is "submitted" (as opposed
+        # to "accepted" or "rejected"), but technically every single abstract
+        # in the system is a submitted abstract (as non-programmers would
+        # understand the term).  To reduce confusion amongst judges, we'll call
+        # this "waiting".
+        if AbstractState.submitted.name in counts:
+            counts['waiting'] = counts.pop(AbstractState.submitted.name)
+
+        if not counts:
+            return 'no abstracts yet'
+
+        return ', '.join(f'{k}: {v}' for k, v in sorted(counts.items()))
+
     def _render_template(self, **kwargs):
         kwargs['track_session_map'] = {track.id: track.default_session_id for track in self.event.tracks}
+        kwargs['abstract_state_stats'] = self._count_states()
         can_create = can_create_invited_abstracts(self.event)
         return super()._render_template(can_create_invited_abstracts=can_create, **kwargs)
 
